@@ -6,7 +6,10 @@ import { fileURLToPath } from 'node:url';
 import {
   buildClangCrossPlan,
   DEFAULT_SYSROOT_INCLUDE,
+  generateSigningKeyPair,
   isValidPe32PlusImage,
+  signPrebuiltManifest,
+  verifyPrebuiltManifestSignature,
 } from '../buildchain/toolchain/index.mts';
 import {
   capabilityManifest,
@@ -62,4 +65,46 @@ test('buildchain/nativ enforces sandboxed roots and conforms to SemVer-Triplet m
   assert.match(prebuiltText, /^abi=[a-f0-9]{8}$/m);
   assert.match(prebuiltText, /^signature=[a-f0-9]{8}$/m);
   assert.match(prebuiltText, /^impl=[a-f0-9]{8}$/m);
+});
+
+test('buildchain/toolchain signs and verifies prebuilt/manifest with Ed25519', () => {
+  const manifestText = readFileSync(join(root, 'prebuilt', 'manifest'), 'utf8');
+  const keyPair = generateSigningKeyPair();
+  const wrongKeyPair = generateSigningKeyPair();
+
+  assert.match(keyPair.publicKeyPem, /^-----BEGIN PUBLIC KEY-----/);
+  assert.match(keyPair.privateKeyPem, /^-----BEGIN PRIVATE KEY-----/);
+  assert.match(keyPair.keyId, /^[a-f0-9]{16}$/);
+  assert.notEqual(keyPair.keyId, wrongKeyPair.keyId);
+
+  const signed = signPrebuiltManifest(manifestText, keyPair.privateKeyPem);
+  assert.match(signed.signatureHex, /^[a-f0-9]{128}$/);
+  assert.equal(signed.keyId, keyPair.keyId);
+  assert.match(signed.payloadSha256, /^[a-f0-9]{64}$/);
+  assert.ok(!Number.isNaN(Date.parse(signed.signedAt)), 'signedAt must be a valid ISO timestamp');
+
+  assert.equal(
+    verifyPrebuiltManifestSignature(manifestText, signed.signatureHex, keyPair.publicKeyPem),
+    true,
+    'valid Ed25519 signature must pass verification',
+  );
+
+  const tamperedManifest = manifestText + '# tampered\n';
+  assert.equal(
+    verifyPrebuiltManifestSignature(tamperedManifest, signed.signatureHex, keyPair.publicKeyPem),
+    false,
+    'tampered manifest must fail verification',
+  );
+
+  assert.equal(
+    verifyPrebuiltManifestSignature(manifestText, signed.signatureHex, wrongKeyPair.publicKeyPem),
+    false,
+    'wrong public key must fail verification',
+  );
+
+  assert.equal(
+    verifyPrebuiltManifestSignature(manifestText, 'deadbeef', keyPair.publicKeyPem),
+    false,
+    'malformed signature hex must fail verification',
+  );
 });

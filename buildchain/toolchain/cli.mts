@@ -34,6 +34,7 @@ if (cmd === 'prebuilt') {
       'buildchain/toolchain/clang-cross.mts',
       'buildchain/toolchain/triplet.mts',
       'buildchain/toolchain/prebuilt.mts',
+      'buildchain/toolchain/signing.mts',
       'buildchain/toolchain/cli.mts',
       'buildchain/toolchain/index.mts',
       'buildchain/nativ/capability.mts',

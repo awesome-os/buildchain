@@ -1,6 +1,6 @@
 {
   "name": "@awesome-os/buildchain",
-  "version": "0.0.0-ta352da03.3d8aaa11.5c12960e.0",
+  "version": "0.0.0-ta352da03.3d8aaa11.a56b767c.0",
   "type": "module",
   "description": "Awesome-OS Buildchain: legacy host Clang+LLD bootstrap (buildchain/toolchain) + Native Capability provider (buildchain/nativ)",
   "exports": {
