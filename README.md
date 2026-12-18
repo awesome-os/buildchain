@@ -1,4 +1,4 @@
-# Awesome-OS Buildchain (`@awesome-os/buildchain`)
+# Awesome-OS Buildchain (`#awesome-os/buildchain`)
 
 Isolated cross-compilation buildchain cleanly split into two layers:
 
