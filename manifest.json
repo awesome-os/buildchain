@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.awesome-os.buildchain",
+  "name": "Awesome-OS Buildchain",
+  "version": "0.0.0-ta352da03.3d8aaa11.5c12960e.0",
+  "license": "Apache-2.0",
+  "author": "awesome-os",
+  "description": "Isolated Clang+LLD cross-compilation toolchain (buildchain/toolchain) and Awesome-OS Native Capability provider (buildchain/nativ).",
+  "kinds": [
+    "service"
+  ],
+  "isolation": "section",
+  "osCaps": [
+    "PROACTOR_NATIVE_IO",
+    "PROCESS_JOB_TREE"
+  ],
+  "provides": [
+    "buildchain.plan",
+    "buildchain.compile",
+    "buildchain.triplet",
+    "buildchain.packOci"
+  ],
+  "requires": [],
+  "entryPoints": {
+    "nativ": "buildchain/nativ/index.mts",
+    "toolchain": "buildchain/toolchain/index.mts",
+    "cli": "buildchain/toolchain/cli.mts"
+  },
+  "prebuilt": "prebuilt/manifest",
+  "triplet": {
+    "abi": "a352da03",
+    "signature": "3d8aaa11",
+    "impl": "5c12960e"
+  }
+}

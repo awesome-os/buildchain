@@ -1,0 +1,18 @@
+{
+  "name": "@awesome-os/buildchain",
+  "version": "0.0.0-ta352da03.3d8aaa11.5c12960e.0",
+  "type": "module",
+  "description": "Awesome-OS Buildchain: legacy host Clang+LLD bootstrap (buildchain/toolchain) + Native Capability provider (buildchain/nativ)",
+  "exports": {
+    "./toolchain": "./buildchain/toolchain/index.mts",
+    "./nativ": "./buildchain/nativ/index.mts"
+  },
+  "bin": {
+    "awesome-buildchain": "./buildchain/toolchain/cli.mts"
+  },
+  "scripts": {
+    "test": "node --test tests/buildchain.test.mts",
+    "build:prebuilt": "node buildchain/toolchain/cli.mts prebuilt --pack"
+  },
+  "license": "Apache-2.0"
+}
