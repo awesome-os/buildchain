@@ -1,12 +1,12 @@
 # Release OCI layers for awesome-os/buildchain (data-only, SHA-256 pinned)
-# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-ta352da03.3d8aaa11.a56b767c.0
+# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-ta352da03.3d8aaa11.1ba41619.0
 abi=a352da03
 signature=3d8aaa11
-impl=a56b767c
-version=0.0.0-ta352da03.3d8aaa11.a56b767c.0
-release=https://github.com/awesome-os/buildchain/releases/download/v0.0.0-ta352da03.3d8aaa11.a56b767c.0
-source_commit=53de30d80777c3b72b157ae80ece2a49c1106485
-win32_x86_64=1582aabcd268e073d23e1b22f4de7ee551fa82443dbc820012fc8ed617d2042d
-linux_x86_64=1582aabcd268e073d23e1b22f4de7ee551fa82443dbc820012fc8ed617d2042d
-linux_aarch64=1582aabcd268e073d23e1b22f4de7ee551fa82443dbc820012fc8ed617d2042d
-darwin_arm64=1582aabcd268e073d23e1b22f4de7ee551fa82443dbc820012fc8ed617d2042d
+impl=1ba41619
+version=0.0.0-ta352da03.3d8aaa11.1ba41619.0
+release=https://github.com/awesome-os/buildchain/releases/download/v0.0.0-ta352da03.3d8aaa11.1ba41619.0
+source_commit=374ad14b68344b6520c995bd50bed632df1beb4f
+win32_x86_64=a2b259e90bcd6cf0705a054e104414d71be27b1867604e7d3a15c965d0f0602a
+linux_x86_64=a2b259e90bcd6cf0705a054e104414d71be27b1867604e7d3a15c965d0f0602a
+linux_aarch64=a2b259e90bcd6cf0705a054e104414d71be27b1867604e7d3a15c965d0f0602a
+darwin_arm64=a2b259e90bcd6cf0705a054e104414d71be27b1867604e7d3a15c965d0f0602a
