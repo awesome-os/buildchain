@@ -81,7 +81,19 @@ export function syncAndPackPrebuilt(opts: PackPrebuiltOptions): PackPrebuiltResu
     commit = execSync('git rev-parse HEAD', { cwd: opts.rootDir, encoding: 'utf8' }).trim();
   } catch {}
 
-  const nativeEntries: Array<{ key: string; file: string; sha256: string }> = [];
+  const manifestPath = join(opts.rootDir, 'prebuilt', 'manifest');
+  const prevNativeDigests = new Map<string, string>();
+  if (existsSync(manifestPath)) {
+    for (const rawLine of readFileSync(manifestPath, 'utf8').split(/\r?\n/)) {
+      const m = rawLine.trim().match(/^([a-z0-9_]+)=([a-f0-9]{64})$/i);
+      if (m && /^(elf|pe|macho|efi)_/i.test(m[1]!)) {
+        prevNativeDigests.set(m[1]!, m[2]!.toLowerCase());
+      }
+    }
+  }
+
+  const nativeEntries: Array<{ key: string; file: string; sha256: string; preserved?: boolean }> = [];
+  const handledKeys = new Set<string>();
   for (const nt of opts.extraNativeArtifacts ?? []) {
     const p = join(opts.rootDir, 'dist', nt.file);
     if (existsSync(p)) {
@@ -90,6 +102,21 @@ export function syncAndPackPrebuilt(opts: PackPrebuiltOptions): PackPrebuiltResu
         file: nt.file,
         sha256: createHash('sha256').update(readFileSync(p)).digest('hex'),
       });
+      handledKeys.add(nt.key);
+    } else if (prevNativeDigests.has(nt.key)) {
+      // Preserve previously pinned native artifact digest when binary is not built in this run (e.g. bot sync).
+      nativeEntries.push({
+        key: nt.key,
+        file: nt.file,
+        sha256: prevNativeDigests.get(nt.key)!,
+        preserved: true,
+      });
+      handledKeys.add(nt.key);
+    }
+  }
+  for (const [key, digest] of prevNativeDigests.entries()) {
+    if (!handledKeys.has(key)) {
+      nativeEntries.push({ key, file: '', sha256: digest, preserved: true });
     }
   }
 
@@ -122,7 +149,7 @@ export function syncAndPackPrebuilt(opts: PackPrebuiltOptions): PackPrebuiltResu
       sums.push(`${sha256}  ${fn}`);
     }
     for (const e of nativeEntries) {
-      sums.push(`${e.sha256}  ${e.file}`);
+      if (!e.preserved && e.file) sums.push(`${e.sha256}  ${e.file}`);
     }
     writeFileSync(join(distDir, 'SHA256SUMS.txt'), sums.join('\n') + '\n', 'utf8');
     writeFileSync(
