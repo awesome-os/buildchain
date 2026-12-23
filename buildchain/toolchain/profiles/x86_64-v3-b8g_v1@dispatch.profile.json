@@ -1,0 +1,24 @@
+{
+  "$schema": "awesome-os/profile/v1",
+  "id": "x86_64-v3-b8g_v1@dispatch",
+  "isa": "x86_64",
+  "abi": "b8g_v1",
+  "uarch": {
+    "arch": "x86-64-v3",
+    "tune": "generic"
+  },
+  "features": {
+    "required": ["x86-64-v3"],
+    "forbidden": []
+  },
+  "dispatch": {
+    "mode": "boot",
+    "emit_kernels": ["scalar", "avx2", "avx512_zen4", "avx512_zen5"],
+    "strip_other_kernels": false
+  },
+  "codegen": {
+    "opt_level": "O3",
+    "lto": "thin",
+    "pgo_profile": null
+  }
+}

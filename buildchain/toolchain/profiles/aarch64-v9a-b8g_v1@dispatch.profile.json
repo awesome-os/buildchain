@@ -1,0 +1,24 @@
+{
+  "$schema": "awesome-os/profile/v1",
+  "id": "aarch64-v9a-b8g_v1@dispatch",
+  "isa": "aarch64",
+  "abi": "b8g_v1",
+  "uarch": {
+    "arch": "armv9-a",
+    "tune": "generic"
+  },
+  "features": {
+    "required": ["v9a"],
+    "forbidden": []
+  },
+  "dispatch": {
+    "mode": "boot",
+    "emit_kernels": ["scalar", "neon", "sve2"],
+    "strip_other_kernels": false
+  },
+  "codegen": {
+    "opt_level": "O3",
+    "lto": "thin",
+    "pgo_profile": null
+  }
+}

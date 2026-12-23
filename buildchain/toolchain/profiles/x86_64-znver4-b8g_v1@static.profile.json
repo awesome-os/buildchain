@@ -1,0 +1,32 @@
+{
+  "$schema": "awesome-os/profile/v1",
+  "id": "x86_64-znver4-b8g_v1@static",
+  "isa": "x86_64",
+  "abi": "b8g_v1",
+  "uarch": {
+    "arch": "znver4",
+    "tune": "znver4"
+  },
+  "features": {
+    "required": [
+      "x86-64-v4",
+      "avx512vnni",
+      "avx512vbmi",
+      "avx512vbmi2",
+      "avx512bf16",
+      "vaes",
+      "vpclmulqdq"
+    ],
+    "forbidden": ["amx-tile"]
+  },
+  "dispatch": {
+    "mode": "static",
+    "inline_kernels": ["avx512_zen4"],
+    "strip_other_kernels": true
+  },
+  "codegen": {
+    "opt_level": "O3",
+    "lto": "thin",
+    "pgo_profile": null
+  }
+}

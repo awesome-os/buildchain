@@ -11,7 +11,7 @@
     "awesome-buildchain": "./buildchain/toolchain/cli.mts"
   },
   "scripts": {
-    "test": "node --test tests/buildchain.test.mts",
+    "test": "node --test tests/buildchain.test.mts tests/target-profile.test.mts",
     "build:prebuilt": "node buildchain/toolchain/cli.mts prebuilt --pack"
   },
   "license": "Apache-2.0"

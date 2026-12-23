@@ -1,0 +1,24 @@
+{
+  "$schema": "awesome-os/profile/v1",
+  "id": "riscv64-rva23-b8g_v1@static",
+  "isa": "riscv64",
+  "abi": "b8g_v1",
+  "uarch": {
+    "arch": "rva23u64",
+    "tune": "generic"
+  },
+  "features": {
+    "required": ["rva23"],
+    "forbidden": []
+  },
+  "dispatch": {
+    "mode": "static",
+    "inline_kernels": ["rvv1"],
+    "strip_other_kernels": true
+  },
+  "codegen": {
+    "opt_level": "O3",
+    "lto": "thin",
+    "pgo_profile": null
+  }
+}
