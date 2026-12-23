@@ -31,5 +31,9 @@
     "abi": "a352da03",
     "signature": "3d8aaa11",
     "impl": "1ba41619"
-  }
+  },
+  "zone": "toolchain",
+  "plane": "abi",
+  "specialize": false,
+  "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
 }
