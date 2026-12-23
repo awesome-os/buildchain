@@ -1,0 +1,23 @@
+{
+  "$schema": "awesome-os/abi/v1",
+  "id": "abi/classes/gpu_scanout.abi",
+  "plane": 2,
+  "version": 1,
+  "description": "Zero-copy WebGPU-mapped command ring and scanout framebuffer descriptor.",
+  "dependsOn": [],
+  "structs": {
+    "GpuScanoutDesc": {
+      "sizeBytes": 40,
+      "fields": [
+        { "name": "bufferAddr", "type": "u64", "offset": 0, "size": 8 },
+        { "name": "width", "type": "u32", "offset": 8, "size": 4 },
+        { "name": "height", "type": "u32", "offset": 12, "size": 4 },
+        { "name": "strideBytes", "type": "u32", "offset": 16, "size": 4 },
+        { "name": "pixelFormat", "type": "u32", "offset": 20, "size": 4 },
+        { "name": "headId", "type": "u32", "offset": 24, "size": 4 },
+        { "name": "flags", "type": "u32", "offset": 28, "size": 4 },
+        { "name": "presentPtsNs", "type": "u64", "offset": 32, "size": 8 }
+      ]
+    }
+  }
+}

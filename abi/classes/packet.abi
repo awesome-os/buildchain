@@ -1,0 +1,22 @@
+{
+  "$schema": "awesome-os/abi/v1",
+  "id": "abi/classes/packet.abi",
+  "plane": 2,
+  "version": 1,
+  "description": "Zero-copy L2/L3 network and radio frame descriptor.",
+  "dependsOn": [],
+  "structs": {
+    "PacketDesc": {
+      "sizeBytes": 32,
+      "fields": [
+        { "name": "dmaAddr", "type": "u64", "offset": 0, "size": 8 },
+        { "name": "len", "type": "u32", "offset": 8, "size": 4 },
+        { "name": "flags", "type": "u32", "offset": 12, "size": 4 },
+        { "name": "flowHash", "type": "u32", "offset": 16, "size": 4 },
+        { "name": "vlanId", "type": "u16", "offset": 20, "size": 2 },
+        { "name": "reserved", "type": "u16", "offset": 22, "size": 2 },
+        { "name": "ptsNs", "type": "u64", "offset": 24, "size": 8 }
+      ]
+    }
+  }
+}

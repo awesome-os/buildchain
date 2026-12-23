@@ -1,0 +1,20 @@
+{
+  "$schema": "awesome-os/abi/v1",
+  "id": "abi/classes/hid.abi",
+  "plane": 2,
+  "version": 1,
+  "description": "Zero-copy HID input event shape (keys, pointer, gamepad, touch).",
+  "dependsOn": [],
+  "structs": {
+    "HidEvent": {
+      "sizeBytes": 16,
+      "fields": [
+        { "name": "kind", "type": "u16", "offset": 0, "size": 2 },
+        { "name": "modifiers", "type": "u16", "offset": 2, "size": 2 },
+        { "name": "code", "type": "u32", "offset": 4, "size": 4 },
+        { "name": "x", "type": "i32", "offset": 8, "size": 4 },
+        { "name": "y", "type": "i32", "offset": 12, "size": 4 }
+      ]
+    }
+  }
+}
